@@ -1,0 +1,494 @@
+{
+  "schema_version": "1.0.0",
+  "meta": {
+    "report_id": "CAR-7FC77E2F4C82",
+    "generated_at": "2026-04-27T22:01:49Z",
+    "generator_version": "1.0.0",
+    "content_hash": "7fc77e2f4c820146a041f3b43d4d52c66da4a383a9be781273612ab45c6a722c",
+    "pipeline_report_id": "CPR-3A22C1C0F1E4",
+    "monitoring_log_id": "CML-654E5EE3C542",
+    "pipeline_verdict": "NEEDS_WORK",
+    "monitoring_status": "HEALTHY",
+    "total_alerts_evaluated": 13,
+    "total_alerts_active": 8,
+    "total_alerts_suppressed": 0,
+    "total_alerts_resolved": 0
+  },
+  "active_alerts": [
+    {
+      "alert_id": "ALT-547b5e6a",
+      "stage_id": "S08-FORENSICS",
+      "stage_name": "Signal Forensics",
+      "severity": "CRITICAL",
+      "trigger_condition": "fate_change_rate 0.51 > 0.50",
+      "cited_sources": [
+        {
+          "artifact": "pipeline_report.json",
+          "field_path": "stages[8].score",
+          "value": 0.8
+        },
+        {
+          "artifact": "pipeline_report.json",
+          "field_path": "stages[8].verdict",
+          "value": "100 signals traced, 51 fate changes (51%)"
+        }
+      ],
+      "current_value": 0.51,
+      "threshold": 0.5,
+      "remediation": {
+        "action": "Re-run signal forensics to trace fate-changing gates",
+        "command": "python3 trace_signal.py --signals resolved_signals.json --routing routing_protocol.json -o forensic_report.json",
+        "rationale": "Forensics triggered CRITICAL alert: fate_change_rate 0.51 > 0.50",
+        "urgency": "IMMEDIATE"
+      },
+      "routing": {
+        "target": "BOTH",
+        "channel": "MONITORING",
+        "dedup_window_hours": 1.0,
+        "auto_resolve": false
+      },
+      "suppression_key": "S08-FORENSICS:CRITICAL",
+      "first_seen": "2026-04-27T22:01:49Z",
+      "last_seen": "2026-04-27T22:01:49Z",
+      "occurrence_count": 1,
+      "escalation_eligible": false
+    },
+    {
+      "alert_id": "ALT-59bde8b3",
+      "stage_id": "S10-SIMULATOR",
+      "stage_name": "Signal Simulator",
+      "severity": "MEDIUM",
+      "trigger_condition": "simulator score 0.5604 < 0.70",
+      "cited_sources": [
+        {
+          "artifact": "pipeline_report.json",
+          "field_path": "stages[10].score",
+          "value": 0.560389
+        },
+        {
+          "artifact": "pipeline_report.json",
+          "field_path": "stages[10].status",
+          "value": "DEGRADED"
+        }
+      ],
+      "current_value": 0.560389,
+      "threshold": 0.7,
+      "remediation": {
+        "action": "Re-run signal simulator with updated strategy parameters",
+        "command": "python3 simulate_signals.py --signals resolved_signals.json -o simulation_report.json",
+        "rationale": "Simulator triggered MEDIUM alert: simulator score 0.5604 < 0.70",
+        "urgency": "SCHEDULED"
+      },
+      "routing": {
+        "target": "CONSUMER",
+        "channel": "SIGNAL_QUALITY",
+        "dedup_window_hours": 12.0,
+        "auto_resolve": true
+      },
+      "suppression_key": "S10-SIMULATOR:MEDIUM",
+      "first_seen": "2026-04-27T22:01:49Z",
+      "last_seen": "2026-04-27T22:01:49Z",
+      "occurrence_count": 1,
+      "escalation_eligible": true
+    },
+    {
+      "alert_id": "ALT-f3ac1b2f",
+      "stage_id": "S02-TRUST",
+      "stage_name": "Trust Gateway",
+      "severity": "MEDIUM",
+      "trigger_condition": "trust score 0.6246 < 0.70 (status DEGRADED)",
+      "cited_sources": [
+        {
+          "artifact": "pipeline_report.json",
+          "field_path": "stages[2].score",
+          "value": 0.624588
+        },
+        {
+          "artifact": "pipeline_report.json",
+          "field_path": "stages[2].status",
+          "value": "DEGRADED"
+        }
+      ],
+      "current_value": 0.624588,
+      "threshold": 0.7,
+      "remediation": {
+        "action": "Re-evaluate trust gateway to update producer trust score",
+        "command": "python3 evaluate_trust.py --proof-surface proof_surface.json --health health_report.json -o trust_evaluation.json",
+        "rationale": "Trust score 0.6246 is below the MEDIUM threshold",
+        "urgency": "SCHEDULED"
+      },
+      "routing": {
+        "target": "PRODUCER",
+        "channel": "TRUST",
+        "dedup_window_hours": 12.0,
+        "auto_resolve": true
+      },
+      "suppression_key": "S02-TRUST:MEDIUM",
+      "first_seen": "2026-04-27T22:01:49Z",
+      "last_seen": "2026-04-27T22:01:49Z",
+      "occurrence_count": 1,
+      "escalation_eligible": true
+    },
+    {
+      "alert_id": "ALT-10126fbd",
+      "stage_id": "S05-TUNER",
+      "stage_name": "Consumer Tuner",
+      "severity": "MEDIUM",
+      "trigger_condition": "tuner recommends INVERT for one or more symbols",
+      "cited_sources": [
+        {
+          "artifact": "pipeline_report.json",
+          "field_path": "stages[5].score",
+          "value": 0.9
+        },
+        {
+          "artifact": "pipeline_report.json",
+          "field_path": "stages[5].detail",
+          "value": "Tuner: TUNE. Projected karma 0.003552 (+139.8%). Actions: {'BTC': 'KEEP', 'ETH': 'KEEP', 'LINK': 'KEEP', 'SOL': 'INVERT'}"
+        }
+      ],
+      "current_value": 0.9,
+      "threshold": "any INVERT",
+      "remediation": {
+        "action": "Re-run tuner with updated backtest data",
+        "command": "python3 tune_consumer.py --backtest backtest_report.json --signals resolved_signals.json -o tuning_report.json",
+        "rationale": "Tuner triggered MEDIUM alert: tuner recommends INVERT for one or more symbols",
+        "urgency": "SCHEDULED"
+      },
+      "routing": {
+        "target": "OPERATOR",
+        "channel": "SIGNAL_QUALITY",
+        "dedup_window_hours": 12.0,
+        "auto_resolve": true
+      },
+      "suppression_key": "S05-TUNER:MEDIUM",
+      "first_seen": "2026-04-27T22:01:49Z",
+      "last_seen": "2026-04-27T22:01:49Z",
+      "occurrence_count": 1,
+      "escalation_eligible": true
+    },
+    {
+      "alert_id": "ALT-d1f81ff0",
+      "stage_id": "S04-BACKTEST",
+      "stage_name": "Consumer Backtest",
+      "severity": "LOW",
+      "trigger_condition": "backtest accuracy 0.5604 < 0.60",
+      "cited_sources": [
+        {
+          "artifact": "pipeline_report.json",
+          "field_path": "stages[4].score",
+          "value": 0.560389
+        },
+        {
+          "artifact": "pipeline_report.json",
+          "field_path": "stages[4].status",
+          "value": "DEGRADED"
+        },
+        {
+          "artifact": "monitoring_log.json",
+          "field_path": "entries[-1].tool_verdicts.backtest.score",
+          "value": 0.560389
+        }
+      ],
+      "current_value": 0.560389,
+      "threshold": 0.6,
+      "remediation": {
+        "action": "Re-run backtest with latest resolved signals",
+        "command": "python3 backtest_runner.py --signals resolved_signals.json -o backtest_report.json",
+        "rationale": "Backtest accuracy 0.5604 triggered LOW alert",
+        "urgency": "INFORMATIONAL"
+      },
+      "routing": {
+        "target": "CONSUMER",
+        "channel": "SIGNAL_QUALITY",
+        "dedup_window_hours": 24.0,
+        "auto_resolve": true
+      },
+      "suppression_key": "S04-BACKTEST:LOW",
+      "first_seen": "2026-04-27T22:01:49Z",
+      "last_seen": "2026-04-27T22:01:49Z",
+      "occurrence_count": 1,
+      "escalation_eligible": true
+    },
+    {
+      "alert_id": "ALT-1d63dd41",
+      "stage_id": "S00-DISCOVERY",
+      "stage_name": "Producer Discovery",
+      "severity": "LOW",
+      "trigger_condition": "discovery score 0.8250 < 0.85",
+      "cited_sources": [
+        {
+          "artifact": "pipeline_report.json",
+          "field_path": "stages[0].score",
+          "value": 0.825
+        }
+      ],
+      "current_value": 0.825,
+      "threshold": 0.85,
+      "remediation": {
+        "action": "Re-run producer discovery to refresh liveness and reputation",
+        "command": "python3 discover_producers.py --registry registry.json -o discovery_result.json",
+        "rationale": "Discovery score 0.8250 is below the LOW threshold",
+        "urgency": "INFORMATIONAL"
+      },
+      "routing": {
+        "target": "OPERATOR",
+        "channel": "TRUST",
+        "dedup_window_hours": 24.0,
+        "auto_resolve": true
+      },
+      "suppression_key": "S00-DISCOVERY:LOW",
+      "first_seen": "2026-04-27T22:01:49Z",
+      "last_seen": "2026-04-27T22:01:49Z",
+      "occurrence_count": 1,
+      "escalation_eligible": true
+    },
+    {
+      "alert_id": "ALT-6f99a067",
+      "stage_id": "S01-HEALTH",
+      "stage_name": "Health Monitor",
+      "severity": "LOW",
+      "trigger_condition": "health trending DOWN (delta -0.01228) in monitoring",
+      "cited_sources": [
+        {
+          "artifact": "pipeline_report.json",
+          "field_path": "stages[1].score",
+          "value": 0.722312
+        },
+        {
+          "artifact": "pipeline_report.json",
+          "field_path": "stages[1].status",
+          "value": "PASSED"
+        },
+        {
+          "artifact": "monitoring_log.json",
+          "field_path": "entries[-1].tool_verdicts.health.score",
+          "value": 0.722312
+        },
+        {
+          "artifact": "monitoring_log.json",
+          "field_path": "entries[-1].deltas.health_score_delta",
+          "value": -0.01228
+        }
+      ],
+      "current_value": 0.722312,
+      "threshold": "trending DOWN",
+      "remediation": {
+        "action": "Re-run health check to refresh 6-dimension scoring",
+        "command": "python3 check_health.py --proof-surface proof_surface.json --activity-feed activity_feed.json -o health_report.json",
+        "rationale": "Health score 0.7223 triggered LOW alert",
+        "urgency": "INFORMATIONAL"
+      },
+      "routing": {
+        "target": "PRODUCER",
+        "channel": "TRUST",
+        "dedup_window_hours": 24.0,
+        "auto_resolve": true
+      },
+      "suppression_key": "S01-HEALTH:LOW",
+      "first_seen": "2026-04-27T22:01:49Z",
+      "last_seen": "2026-04-27T22:01:49Z",
+      "occurrence_count": 1,
+      "escalation_eligible": true
+    },
+    {
+      "alert_id": "ALT-55afbfb9",
+      "stage_id": "S03-ACCEPTANCE",
+      "stage_name": "Acceptance Test",
+      "severity": "LOW",
+      "trigger_condition": "acceptance has 2 check(s) failed",
+      "cited_sources": [
+        {
+          "artifact": "pipeline_report.json",
+          "field_path": "stages[3].score",
+          "value": 0.855003
+        },
+        {
+          "artifact": "pipeline_report.json",
+          "field_path": "stages[3].status",
+          "value": "PASSED"
+        },
+        {
+          "artifact": "pipeline_report.json",
+          "field_path": "stages[3].detail",
+          "value": "Acceptance: READY. Composite 85.5%. 5/7 checks passed"
+        }
+      ],
+      "current_value": 0.855003,
+      "threshold": "checks_failed > 0",
+      "remediation": {
+        "action": "Re-run acceptance test to verify integration readiness",
+        "command": "python3 acceptance_test.py --artifacts-dir consumer_artifacts -o acceptance_report.json",
+        "rationale": "Acceptance test triggered LOW alert: acceptance has 2 check(s) failed",
+        "urgency": "INFORMATIONAL"
+      },
+      "routing": {
+        "target": "PRODUCER",
+        "channel": "ACCEPTANCE",
+        "dedup_window_hours": 24.0,
+        "auto_resolve": true
+      },
+      "suppression_key": "S03-ACCEPTANCE:LOW",
+      "first_seen": "2026-04-27T22:01:49Z",
+      "last_seen": "2026-04-27T22:01:49Z",
+      "occurrence_count": 1,
+      "escalation_eligible": true
+    }
+  ],
+  "suppressed_alerts": [],
+  "resolved_alerts": [],
+  "routing_summary": {
+    "by_severity": {
+      "CRITICAL": 1,
+      "HIGH": 0,
+      "MEDIUM": 3,
+      "LOW": 4
+    },
+    "by_target": {
+      "BOTH": 1,
+      "CONSUMER": 2,
+      "PRODUCER": 3,
+      "OPERATOR": 2
+    },
+    "by_channel": {
+      "MONITORING": 1,
+      "SIGNAL_QUALITY": 3,
+      "TRUST": 3,
+      "ACCEPTANCE": 1
+    },
+    "total_active": 8,
+    "highest_severity": "CRITICAL"
+  },
+  "top_three_actions": [
+    {
+      "rank": 1,
+      "alert_id": "ALT-547b5e6a",
+      "stage_id": "S08-FORENSICS",
+      "severity": "CRITICAL",
+      "action_summary": "Re-run signal forensics to trace fate-changing gates",
+      "command": "python3 trace_signal.py --signals resolved_signals.json --routing routing_protocol.json -o forensic_report.json",
+      "expected_impact": "Reduce fate-change rate and identify routing gate issues"
+    },
+    {
+      "rank": 2,
+      "alert_id": "ALT-59bde8b3",
+      "stage_id": "S10-SIMULATOR",
+      "severity": "MEDIUM",
+      "action_summary": "Re-run signal simulator with updated strategy parameters",
+      "command": "python3 simulate_signals.py --signals resolved_signals.json -o simulation_report.json",
+      "expected_impact": "Improve simulated strategy accuracy and reduce drawdown risk"
+    },
+    {
+      "rank": 3,
+      "alert_id": "ALT-f3ac1b2f",
+      "stage_id": "S02-TRUST",
+      "severity": "MEDIUM",
+      "action_summary": "Re-evaluate trust gateway to update producer trust score",
+      "command": "python3 evaluate_trust.py --proof-surface proof_surface.json --health health_report.json -o trust_evaluation.json",
+      "expected_impact": "Improve trust score and reduce consumer adoption friction"
+    }
+  ],
+  "escalation_state": {
+    "escalation_policy": "Alerts persisting >= 3 consecutive runs are escalated one severity level (LOW->MEDIUM->HIGH->CRITICAL). CRITICAL cannot escalate further.",
+    "escalated_alerts": [],
+    "total_escalated": 0,
+    "persistence_threshold_runs": 3
+  },
+  "alert_history": {
+    "total_entries": 1,
+    "entries": [
+      {
+        "run_index": 0,
+        "run_timestamp": "2026-04-27T22:01:49Z",
+        "report_id": "CAR-7FC77E2F4C82",
+        "total_active": 8,
+        "highest_severity": "CRITICAL",
+        "active_stage_ids": [
+          "S08-FORENSICS",
+          "S10-SIMULATOR",
+          "S02-TRUST",
+          "S05-TUNER",
+          "S04-BACKTEST",
+          "S00-DISCOVERY",
+          "S01-HEALTH",
+          "S03-ACCEPTANCE"
+        ],
+        "entry_hash": "a0e772da761925e6221f01167a9aeffa4fd0e9e66d54e9a755a27f1ef2425b97"
+      }
+    ],
+    "first_run": "2026-04-27T22:01:49Z",
+    "last_run": "2026-04-27T22:01:49Z"
+  },
+  "hash_chain": {
+    "algorithm": "SHA-256",
+    "report_hash": "7fc77e2f4c820146a041f3b43d4d52c66da4a383a9be781273612ab45c6a722c",
+    "previous_report_hash": null,
+    "chain_length": 1,
+    "alert_hashes": [
+      "ba1338c272eef9c79b4209c2e449fa6658d54ff48ba575bd53fd4039daf71f5e",
+      "a3294a0fef7a8ed8615cf2efabd2ab9471a786075efc28cbe39c4db7b8d40cab",
+      "5e42131c937961ed10beb8cfc356b220e926cda4918c711a5a1a108ead6bbffc",
+      "7721f7b87a48f1c0d4fb44bc3d4acdd2c52b4a697fd1b159ec4e558de16c801c",
+      "51e5f47e36f8ba8fb133ba9c1133323cea8cf3879360e7db0676057f990d062b",
+      "87ac8f47c045679914c2224bc557772cad63f17b81b189340f9080bd6da45ca3",
+      "f705d7c596aa25465dfaff7ad5e61b0a96e88a679957c97ee8bc5468a91c1644",
+      "3176583f7a6fbe4cc3bcd2b8cc8157621a9ab395a38436ae367b768d6fca515c"
+    ]
+  },
+  "limitations": [
+    {
+      "id": "L01",
+      "description": "Alert thresholds are static and not adapted to consumer risk tolerance -- a conservative consumer may want tighter thresholds while an aggressive one may accept looser bounds.",
+      "bias_direction": "INDETERMINATE",
+      "bias_magnitude": "MODERATE"
+    },
+    {
+      "id": "L02",
+      "description": "Monitoring cross-reference is limited to the most recent entry in the monitoring log -- no multi-day trend analysis is performed for alert triggering.",
+      "bias_direction": "UNDER_ALERTING",
+      "bias_magnitude": "MODERATE"
+    },
+    {
+      "id": "L03",
+      "description": "Suppression uses a fixed cooldown window -- may suppress legitimate re-occurrences of an alert that resolved and re-appeared within the cooldown period.",
+      "bias_direction": "UNDER_ALERTING",
+      "bias_magnitude": "LOW"
+    },
+    {
+      "id": "L04",
+      "description": "Escalation requires a previous report via --previous-report flag -- the first run can never escalate alerts regardless of severity.",
+      "bias_direction": "UNDER_ALERTING",
+      "bias_magnitude": "LOW"
+    },
+    {
+      "id": "L05",
+      "description": "Remediation commands assume standard toolkit installation paths and may need adjustment for non-standard deployment layouts.",
+      "bias_direction": "INDETERMINATE",
+      "bias_magnitude": "LOW"
+    },
+    {
+      "id": "L06",
+      "description": "Routing targets are role-based defaults (PRODUCER, CONSUMER, OPERATOR, BOTH) -- actual organizational structure and responsibility mapping may differ.",
+      "bias_direction": "INDETERMINATE",
+      "bias_magnitude": "LOW"
+    },
+    {
+      "id": "L07",
+      "description": "CUSUM and EMA signals from the monitoring log may lag actual regime changes by one or more monitoring cycles, delaying alert triggering.",
+      "bias_direction": "UNDER_ALERTING",
+      "bias_magnitude": "MODERATE"
+    },
+    {
+      "id": "L08",
+      "description": "Forensics fate_change_rate is parsed from text fields and may be imprecise if the upstream report format changes.",
+      "bias_direction": "INDETERMINATE",
+      "bias_magnitude": "LOW"
+    },
+    {
+      "id": "L09",
+      "description": "Backtest and simulator evaluators treat the pipeline score as best accuracy, which is correct for the current pipeline runner but may diverge if scoring methodology changes.",
+      "bias_direction": "OVER_ALERTING",
+      "bias_magnitude": "LOW"
+    }
+  ]
+}

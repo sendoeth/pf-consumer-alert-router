@@ -1,0 +1,559 @@
+{
+  "schema_version": "1.0.0",
+  "meta": {
+    "report_id": "CPR-3A22C1C0F1E4",
+    "generated_at": "2026-04-27T11:45:18Z",
+    "generator_version": "1.0.0",
+    "content_hash": "aa5f19618837eb180701e1bc36d02ca728e06cc56d4932c873c71e56c10fe0dd",
+    "producer_id": "sendoeth",
+    "total_stages": 13,
+    "artifacts_dir": "consumer_artifacts"
+  },
+  "stages": [
+    {
+      "stage_index": 0,
+      "stage_id": "S00-DISCOVERY",
+      "stage_name": "Producer Discovery",
+      "status": "PASSED",
+      "verdict": "1 producer(s), grade B, ONLINE (99.9% uptime)",
+      "grade": "B",
+      "score": 0.825,
+      "detail": "Found 1 producer(s). Lead: sendoeth, reputation B (0.625), liveness ONLINE",
+      "timing": {
+        "started_at": "2026-04-27T11:45:18Z",
+        "completed_at": "2026-04-27T11:45:18Z",
+        "duration_ms": 0.135
+      },
+      "source_artifact": {
+        "file_name": "discovery_result.json",
+        "url": "https://github.com/sendoeth/pf-discovery-protocol",
+        "content_hash": "b9b6cbf5770edcb3254399266fc2b53bbc69ccd43a6602b9da260e8c286466df"
+      },
+      "input_hash": "b9b6cbf5770edcb3254399266fc2b53bbc69ccd43a6602b9da260e8c286466df",
+      "output_hash": "b0ea1801310127e6b9569449892a8dada72623ecbfb9572fb160634c5d6f6a98"
+    },
+    {
+      "stage_index": 1,
+      "stage_id": "S01-HEALTH",
+      "stage_name": "Health Monitor",
+      "status": "PASSED",
+      "verdict": "Grade B, score 0.7223, gates all pass",
+      "grade": "B",
+      "score": 0.722312,
+      "detail": "Composite health 72.2%. 6 dimensions. Hard gates: OK",
+      "timing": {
+        "started_at": "2026-04-27T11:45:18Z",
+        "completed_at": "2026-04-27T11:45:18Z",
+        "duration_ms": 0.24
+      },
+      "source_artifact": {
+        "file_name": "health_report.json",
+        "url": "https://github.com/sendoeth/pf-health-monitor",
+        "content_hash": "e4dd89848a92cbc0add173741eb60ec4b06723a47168ce9b9fd1337bac52d124"
+      },
+      "input_hash": "e4dd89848a92cbc0add173741eb60ec4b06723a47168ce9b9fd1337bac52d124",
+      "output_hash": "ee750ad1e1acd2ae9beeb68d592681f8c9a303812c537ad66bb04afac21edb47"
+    },
+    {
+      "stage_index": 2,
+      "stage_id": "S02-TRUST",
+      "stage_name": "Trust Gateway",
+      "status": "DEGRADED",
+      "verdict": "ADOPT_WITH_CAVEATS, score 0.6246, grade C",
+      "grade": "C",
+      "score": 0.624588,
+      "detail": "Trust verdict: ADOPT_WITH_CAVEATS. Composite 62.5%. 6 risk factor(s)",
+      "timing": {
+        "started_at": "2026-04-27T11:45:18Z",
+        "completed_at": "2026-04-27T11:45:18Z",
+        "duration_ms": 0.283
+      },
+      "source_artifact": {
+        "file_name": "trust_evaluation.json",
+        "url": "https://github.com/sendoeth/pf-trust-gateway",
+        "content_hash": "8ef55608c0a072efe8de05a0776cb10a53bc0d62bf187cf19d68dee991347910"
+      },
+      "input_hash": "8ef55608c0a072efe8de05a0776cb10a53bc0d62bf187cf19d68dee991347910",
+      "output_hash": "0a8888ec8eb846e4b5e02449ef9b45f672542d56dbb7fb2bb38f3f3c5d6b6194"
+    },
+    {
+      "stage_index": 3,
+      "stage_id": "S03-ACCEPTANCE",
+      "stage_name": "Acceptance Test",
+      "status": "PASSED",
+      "verdict": "READY, 5/7 checks, score 0.8550",
+      "grade": "A",
+      "score": 0.855003,
+      "detail": "Acceptance: READY. Composite 85.5%. 5/7 checks passed",
+      "timing": {
+        "started_at": "2026-04-27T11:45:18Z",
+        "completed_at": "2026-04-27T11:45:18Z",
+        "duration_ms": 0.189
+      },
+      "source_artifact": {
+        "file_name": "acceptance_report.json",
+        "url": "https://github.com/sendoeth/pf-acceptance-test",
+        "content_hash": "952b0e21f606d2542f8e5566d83b02c2e73ef960724c77fd1e148305e6c7514f"
+      },
+      "input_hash": "952b0e21f606d2542f8e5566d83b02c2e73ef960724c77fd1e148305e6c7514f",
+      "output_hash": "e1d53297bd3a810d3d69b561c6747fa518be4d2bf8315bae6e5b23de954b8d2b"
+    },
+    {
+      "stage_index": 4,
+      "stage_id": "S04-BACKTEST",
+      "stage_name": "Consumer Backtest",
+      "status": "DEGRADED",
+      "verdict": "ADOPT, best accuracy 0.5604 (high_confidence)",
+      "grade": "C",
+      "score": 0.560389,
+      "detail": "Backtest: ADOPT. Best strategy 'high_confidence' accuracy 56.0%. 8676 signals",
+      "timing": {
+        "started_at": "2026-04-27T11:45:18Z",
+        "completed_at": "2026-04-27T11:45:18Z",
+        "duration_ms": 0.161
+      },
+      "source_artifact": {
+        "file_name": "backtest_report.json",
+        "url": "https://github.com/sendoeth/pf-consumer-backtest",
+        "content_hash": "b95c8736919e61f5349efbea56e01cfdf6ee06d2ac5252b865bf305f8589917d"
+      },
+      "input_hash": "b95c8736919e61f5349efbea56e01cfdf6ee06d2ac5252b865bf305f8589917d",
+      "output_hash": "bbaf2bfb937c3b64378158f34072967afa8e4d4b7380dd6f86bbcb792faa93d1"
+    },
+    {
+      "stage_index": 5,
+      "stage_id": "S05-TUNER",
+      "stage_name": "Consumer Tuner",
+      "status": "PASSED",
+      "verdict": "TUNE, projected +139.8% karma, conf 0.9",
+      "grade": "A",
+      "score": 0.9,
+      "detail": "Tuner: TUNE. Projected karma 0.003552 (+139.8%). Actions: {'BTC': 'KEEP', 'ETH': 'KEEP', 'LINK': 'KEEP', 'SOL': 'INVERT'}",
+      "timing": {
+        "started_at": "2026-04-27T11:45:18Z",
+        "completed_at": "2026-04-27T11:45:18Z",
+        "duration_ms": 0.205
+      },
+      "source_artifact": {
+        "file_name": "tuning_report.json",
+        "url": "https://github.com/sendoeth/pf-consumer-tuner",
+        "content_hash": "052273ba9662844c7822de7e6b239e8098a242b5f57209dfb94e68bfb3285df4"
+      },
+      "input_hash": "052273ba9662844c7822de7e6b239e8098a242b5f57209dfb94e68bfb3285df4",
+      "output_hash": "d5b7ba3f469d353a69b9158e5e9b21317c6003e6b132eeb8c62078ea9d905cd5"
+    },
+    {
+      "stage_index": 6,
+      "stage_id": "S06-CALIBRATION",
+      "stage_name": "Confidence Calibrator",
+      "status": "PASSED",
+      "verdict": "UNDIFFERENTIATED, ECE 0.0082, quality EXCELLENT",
+      "grade": "A",
+      "score": 0.991844,
+      "detail": "Calibration: UNDIFFERENTIATED. ECE 0.0082 (EXCELLENT). Trustworthy: True. Score 0.9918",
+      "timing": {
+        "started_at": "2026-04-27T11:45:18Z",
+        "completed_at": "2026-04-27T11:45:18Z",
+        "duration_ms": 0.118
+      },
+      "source_artifact": {
+        "file_name": "calibration_report.json",
+        "url": "https://github.com/sendoeth/pf-consumer-calibrator",
+        "content_hash": "90aef84a0179c25878585922e842322ef2b9560dfefa0228a759787d8541435a"
+      },
+      "input_hash": "90aef84a0179c25878585922e842322ef2b9560dfefa0228a759787d8541435a",
+      "output_hash": "68984798f2f46f75cf458e763bab8f5a98d49b8aea0aace23be91da0c813e840"
+    },
+    {
+      "stage_index": 7,
+      "stage_id": "S07-DRIFT",
+      "stage_name": "Drift Monitor",
+      "status": "PASSED",
+      "verdict": "Severity LOW, 3 alert(s), accuracy 0.5488 (IMPROVING)",
+      "grade": "A",
+      "score": 0.85,
+      "detail": "Drift: severity LOW. 3 alerts. Current window accuracy 54.9% (delta +0.0900)",
+      "timing": {
+        "started_at": "2026-04-27T11:45:18Z",
+        "completed_at": "2026-04-27T11:45:18Z",
+        "duration_ms": 0.111
+      },
+      "source_artifact": {
+        "file_name": "drift_report.json",
+        "url": "https://github.com/sendoeth/pf-consumer-drift-monitor",
+        "content_hash": "8f75c07a52ed685b0b75f84344d45865620ed6c4d6e0932d20c2ba3c327dd625"
+      },
+      "input_hash": "8f75c07a52ed685b0b75f84344d45865620ed6c4d6e0932d20c2ba3c327dd625",
+      "output_hash": "4a250e79a7d875a4f72005baee3ce50b0ac0a49b5acd2b311fba75fe067e0ea6"
+    },
+    {
+      "stage_index": 8,
+      "stage_id": "S08-FORENSICS",
+      "stage_name": "Signal Forensics",
+      "status": "PASSED",
+      "verdict": "100 signals traced, 51 fate changes (51%)",
+      "grade": "B",
+      "score": 0.8,
+      "detail": "Forensics: 100 signals traced, 51 fate changes (51% rate). Routing gates exercised",
+      "timing": {
+        "started_at": "2026-04-27T11:45:18Z",
+        "completed_at": "2026-04-27T11:45:18Z",
+        "duration_ms": 3.606
+      },
+      "source_artifact": {
+        "file_name": "forensic_report.json",
+        "url": "https://github.com/sendoeth/pf-signal-forensics",
+        "content_hash": "e245c2625452aa7b4083d3812c32fc5be81318542af2ad6be991200d2144b32f"
+      },
+      "input_hash": "e245c2625452aa7b4083d3812c32fc5be81318542af2ad6be991200d2144b32f",
+      "output_hash": "7264f111ddf9ce5156778e51b885fa483eb0e55b853266e9ea80b673e5108a5b"
+    },
+    {
+      "stage_index": 9,
+      "stage_id": "S09-ADOPTION_LADDER",
+      "stage_name": "Adoption Ladder",
+      "status": "PASSED",
+      "verdict": "Grade A, 100% complete, stage TRUST",
+      "grade": "A",
+      "score": 1.0,
+      "detail": "Adoption ladder: 5/5 stages passed, 37/37 checks. Current stage: TRUST. Completion: 100%",
+      "timing": {
+        "started_at": "2026-04-27T11:45:18Z",
+        "completed_at": "2026-04-27T11:45:18Z",
+        "duration_ms": 0.18
+      },
+      "source_artifact": {
+        "file_name": "adoption_ladder_report.json",
+        "url": "https://github.com/sendoeth/pf-consumer-adoption-ladder",
+        "content_hash": "7461472a5d93b8a91e521be019091166088a4f634fa4bfcfa0434ccfd2231122"
+      },
+      "input_hash": "7461472a5d93b8a91e521be019091166088a4f634fa4bfcfa0434ccfd2231122",
+      "output_hash": "32293ad86051dc989a0d51491eb527ad9ea2c55d524035904820ea8eae03fc6b"
+    },
+    {
+      "stage_index": 10,
+      "stage_id": "S10-SIMULATOR",
+      "stage_name": "Signal Simulator",
+      "status": "DEGRADED",
+      "verdict": "Best accuracy 0.5604 (high_confidence), 5/6 strategies viable",
+      "grade": "C",
+      "score": 0.560389,
+      "detail": "Simulator: 6 strategies on 8676 signals. Best: 'high_confidence' at 56.0%. 5/6 break-even viable",
+      "timing": {
+        "started_at": "2026-04-27T11:45:18Z",
+        "completed_at": "2026-04-27T11:45:18Z",
+        "duration_ms": 1.003
+      },
+      "source_artifact": {
+        "file_name": "simulation_report.json",
+        "url": "https://github.com/sendoeth/pf-signal-simulator",
+        "content_hash": "09a99aca9b423fc7c66aafeea042e2c5b396b49795de8801a3d6ed2fe736cc14"
+      },
+      "input_hash": "09a99aca9b423fc7c66aafeea042e2c5b396b49795de8801a3d6ed2fe736cc14",
+      "output_hash": "0c0034b1a207d42d290693e383304ab6055fcf86fe0aa1b162227d369b4fc14d"
+    },
+    {
+      "stage_index": 11,
+      "stage_id": "S11-SYNTHESIZER",
+      "stage_name": "Decision Synthesizer",
+      "status": "PASSED",
+      "verdict": "Mode FULL, 3 conflicts, consensus 0.875",
+      "grade": "A",
+      "score": 0.918,
+      "detail": "Synthesizer: integration mode FULL. 3 conflicts resolved via 4 rules. Consensus 87.5%, stability 96.1%",
+      "timing": {
+        "started_at": "2026-04-27T11:45:18Z",
+        "completed_at": "2026-04-27T11:45:18Z",
+        "duration_ms": 0.233
+      },
+      "source_artifact": {
+        "file_name": "synthesis_report.json",
+        "url": "https://github.com/sendoeth/pf-decision-synthesizer",
+        "content_hash": "ede97706a8076ccd4611d0018edd74be0ad7f2f388dcc0e31a3633e720528adf"
+      },
+      "input_hash": "ede97706a8076ccd4611d0018edd74be0ad7f2f388dcc0e31a3633e720528adf",
+      "output_hash": "0b24d6c853d3ee7d516de5e4752fcce1464a14311445c12d9449b0bcbd41db7a"
+    },
+    {
+      "stage_index": 12,
+      "stage_id": "S12-MONITORING",
+      "stage_name": "Continuous Monitor",
+      "status": "PASSED",
+      "verdict": "Grade B, HEALTHY, 3 runs, trend STABLE",
+      "grade": "B",
+      "score": 0.791422,
+      "detail": "Monitoring: grade B, status HEALTHY. 3 runs. Trend: STABLE. Active alerts: 0. Latest composite: 0.7914",
+      "timing": {
+        "started_at": "2026-04-27T11:45:18Z",
+        "completed_at": "2026-04-27T11:45:18Z",
+        "duration_ms": 0.16
+      },
+      "source_artifact": {
+        "file_name": "monitoring_log.json",
+        "url": "https://github.com/sendoeth/pf-continuous-monitor",
+        "content_hash": "2ff4cf3dec4961ad06940aa3fdef6c6fb00543a8d5eb34635a899b79c43850c9"
+      },
+      "input_hash": "2ff4cf3dec4961ad06940aa3fdef6c6fb00543a8d5eb34635a899b79c43850c9",
+      "output_hash": "070a58333e55c6ad4ea6dbf2b975bab3ca1bae9f2e9ebe4b5d321a4f17c4f1e5"
+    }
+  ],
+  "dependency_graph": {
+    "nodes": [
+      {
+        "stage_id": "S00-DISCOVERY",
+        "depends_on": []
+      },
+      {
+        "stage_id": "S01-HEALTH",
+        "depends_on": [
+          "S00-DISCOVERY"
+        ]
+      },
+      {
+        "stage_id": "S02-TRUST",
+        "depends_on": [
+          "S01-HEALTH"
+        ]
+      },
+      {
+        "stage_id": "S03-ACCEPTANCE",
+        "depends_on": [
+          "S02-TRUST"
+        ]
+      },
+      {
+        "stage_id": "S04-BACKTEST",
+        "depends_on": [
+          "S03-ACCEPTANCE"
+        ]
+      },
+      {
+        "stage_id": "S05-TUNER",
+        "depends_on": [
+          "S04-BACKTEST"
+        ]
+      },
+      {
+        "stage_id": "S06-CALIBRATION",
+        "depends_on": [
+          "S04-BACKTEST"
+        ]
+      },
+      {
+        "stage_id": "S07-DRIFT",
+        "depends_on": [
+          "S06-CALIBRATION"
+        ]
+      },
+      {
+        "stage_id": "S08-FORENSICS",
+        "depends_on": [
+          "S06-CALIBRATION"
+        ]
+      },
+      {
+        "stage_id": "S09-ADOPTION_LADDER",
+        "depends_on": [
+          "S07-DRIFT",
+          "S08-FORENSICS"
+        ]
+      },
+      {
+        "stage_id": "S10-SIMULATOR",
+        "depends_on": [
+          "S09-ADOPTION_LADDER"
+        ]
+      },
+      {
+        "stage_id": "S11-SYNTHESIZER",
+        "depends_on": [
+          "S05-TUNER",
+          "S10-SIMULATOR"
+        ]
+      },
+      {
+        "stage_id": "S12-MONITORING",
+        "depends_on": [
+          "S11-SYNTHESIZER"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "S00-DISCOVERY",
+        "to": "S01-HEALTH",
+        "type": "HARD_GATE"
+      },
+      {
+        "from": "S01-HEALTH",
+        "to": "S02-TRUST",
+        "type": "SOFT_GATE"
+      },
+      {
+        "from": "S02-TRUST",
+        "to": "S03-ACCEPTANCE",
+        "type": "HARD_GATE"
+      },
+      {
+        "from": "S03-ACCEPTANCE",
+        "to": "S04-BACKTEST",
+        "type": "SOFT_GATE"
+      },
+      {
+        "from": "S04-BACKTEST",
+        "to": "S05-TUNER",
+        "type": "DATA_FLOW"
+      },
+      {
+        "from": "S04-BACKTEST",
+        "to": "S06-CALIBRATION",
+        "type": "DATA_FLOW"
+      },
+      {
+        "from": "S05-TUNER",
+        "to": "S11-SYNTHESIZER",
+        "type": "DATA_FLOW"
+      },
+      {
+        "from": "S06-CALIBRATION",
+        "to": "S07-DRIFT",
+        "type": "DATA_FLOW"
+      },
+      {
+        "from": "S06-CALIBRATION",
+        "to": "S08-FORENSICS",
+        "type": "DATA_FLOW"
+      },
+      {
+        "from": "S07-DRIFT",
+        "to": "S09-ADOPTION_LADDER",
+        "type": "SOFT_GATE"
+      },
+      {
+        "from": "S08-FORENSICS",
+        "to": "S09-ADOPTION_LADDER",
+        "type": "SOFT_GATE"
+      },
+      {
+        "from": "S09-ADOPTION_LADDER",
+        "to": "S10-SIMULATOR",
+        "type": "DATA_FLOW"
+      },
+      {
+        "from": "S10-SIMULATOR",
+        "to": "S11-SYNTHESIZER",
+        "type": "DATA_FLOW"
+      },
+      {
+        "from": "S11-SYNTHESIZER",
+        "to": "S12-MONITORING",
+        "type": "DATA_FLOW"
+      }
+    ],
+    "critical_path": [
+      "S00-DISCOVERY",
+      "S01-HEALTH",
+      "S02-TRUST",
+      "S03-ACCEPTANCE",
+      "S04-BACKTEST",
+      "S05-TUNER",
+      "S11-SYNTHESIZER",
+      "S12-MONITORING"
+    ]
+  },
+  "failure_propagation": {
+    "failed_stages": [],
+    "propagation_map": {},
+    "total_affected": 0
+  },
+  "pipeline_verdict": {
+    "decision": "NEEDS_WORK",
+    "grade": "B",
+    "score": 0.799919,
+    "stages_passed": 10,
+    "stages_degraded": 3,
+    "stages_failed": 0,
+    "stages_skipped": 0,
+    "rationale": "3 stage(s) DEGRADED, 0 FAILED. Mean score: 0.7999 (B)."
+  },
+  "adoption_metrics": {
+    "tools_exercised": 13,
+    "tools_passing": 10,
+    "coverage_pct": 100.0,
+    "total_signals_processed": 17452,
+    "total_checks_run": 74,
+    "unique_repos_referenced": 13
+  },
+  "previous_run_deltas": {
+    "has_previous": false,
+    "pipeline_score_delta": null,
+    "stages_improved": null,
+    "stages_degraded_delta": null,
+    "stages_changed": []
+  },
+  "hash_chain": {
+    "algorithm": "SHA-256",
+    "report_hash": "aa5f19618837eb180701e1bc36d02ca728e06cc56d4932c873c71e56c10fe0dd",
+    "previous_report_hash": null,
+    "chain_length": 1,
+    "stage_hashes": [
+      "b0ea1801310127e6b9569449892a8dada72623ecbfb9572fb160634c5d6f6a98",
+      "ee750ad1e1acd2ae9beeb68d592681f8c9a303812c537ad66bb04afac21edb47",
+      "0a8888ec8eb846e4b5e02449ef9b45f672542d56dbb7fb2bb38f3f3c5d6b6194",
+      "e1d53297bd3a810d3d69b561c6747fa518be4d2bf8315bae6e5b23de954b8d2b",
+      "bbaf2bfb937c3b64378158f34072967afa8e4d4b7380dd6f86bbcb792faa93d1",
+      "d5b7ba3f469d353a69b9158e5e9b21317c6003e6b132eeb8c62078ea9d905cd5",
+      "68984798f2f46f75cf458e763bab8f5a98d49b8aea0aace23be91da0c813e840",
+      "4a250e79a7d875a4f72005baee3ce50b0ac0a49b5acd2b311fba75fe067e0ea6",
+      "7264f111ddf9ce5156778e51b885fa483eb0e55b853266e9ea80b673e5108a5b",
+      "32293ad86051dc989a0d51491eb527ad9ea2c55d524035904820ea8eae03fc6b",
+      "0c0034b1a207d42d290693e383304ab6055fcf86fe0aa1b162227d369b4fc14d",
+      "0b24d6c853d3ee7d516de5e4752fcce1464a14311445c12d9449b0bcbd41db7a",
+      "070a58333e55c6ad4ea6dbf2b975bab3ca1bae9f2e9ebe4b5d321a4f17c4f1e5"
+    ]
+  },
+  "limitations": [
+    {
+      "id": "L01",
+      "description": "Single-point-in-time snapshot -- no temporal trend analysis within this report. Pipeline health can change between runs.",
+      "bias_direction": "OVERSTATED_READINESS",
+      "bias_magnitude": "MODERATE"
+    },
+    {
+      "id": "L02",
+      "description": "All artifacts originate from a single producer (sendoeth). No cross-producer comparison is possible within this report.",
+      "bias_direction": "INDETERMINATE",
+      "bias_magnitude": "MODERATE"
+    },
+    {
+      "id": "L03",
+      "description": "Pipeline stage order is fixed. A real consumer may skip, reorder, or repeat stages based on their integration needs.",
+      "bias_direction": "OVERSTATED_READINESS",
+      "bias_magnitude": "LOW"
+    },
+    {
+      "id": "L04",
+      "description": "Equal-weight scoring across all 13 stages. Some stages may matter more for specific consumer use cases (e.g. calibration vs forensics).",
+      "bias_direction": "INDETERMINATE",
+      "bias_magnitude": "MODERATE"
+    },
+    {
+      "id": "L05",
+      "description": "All underlying signal data was generated during SYSTEMIC regime only. Pipeline findings may not generalize to NEUTRAL, CRYPTO_LEADS, or SEMI_LEADS regimes.",
+      "bias_direction": "INDETERMINATE",
+      "bias_magnitude": "HIGH"
+    },
+    {
+      "id": "L06",
+      "description": "Simulator and backtest stages do not account for transaction costs, slippage, or execution latency. Real-world performance will be lower.",
+      "bias_direction": "OVERSTATED_READINESS",
+      "bias_magnitude": "HIGH"
+    },
+    {
+      "id": "L07",
+      "description": "Failure propagation analysis assumes worst-case cascade -- a failed stage blocks all downstream stages completely. Real degradation may be partial or recoverable.",
+      "bias_direction": "UNDERSTATED_READINESS",
+      "bias_magnitude": "MODERATE"
+    }
+  ]
+}

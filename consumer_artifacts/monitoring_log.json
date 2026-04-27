@@ -1,0 +1,510 @@
+{
+  "schema_version": "1.0.0",
+  "log_meta": {
+    "log_id": "CML-654E5EE3C542",
+    "created_at": "2026-04-27T11:10:14Z",
+    "last_updated_at": "2026-04-27T11:10:17Z",
+    "generator_version": "1.0.0",
+    "content_hash": "73ecb6a4586f703937305887d2b86875b23f29f4932182753782db265a5975ba",
+    "producer_id": "sendoeth",
+    "total_entries": 3
+  },
+  "entries": [
+    {
+      "entry_id": "CME-D87251B16EDF",
+      "run_timestamp": "2026-04-27T11:10:14Z",
+      "entry_index": 0,
+      "source_artifacts": [
+        {
+          "tool": "health",
+          "file_name": "health_report.json",
+          "url": "https://github.com/sendoeth/pf-health-monitor",
+          "content_hash": "e4dd89848a92cbc0add173741eb60ec4b06723a47168ce9b9fd1337bac52d124"
+        },
+        {
+          "tool": "drift",
+          "file_name": "drift_report.json",
+          "url": "https://github.com/sendoeth/pf-consumer-drift-monitor",
+          "content_hash": "8f75c07a52ed685b0b75f84344d45865620ed6c4d6e0932d20c2ba3c327dd625"
+        },
+        {
+          "tool": "calibration",
+          "file_name": "calibration_report.json",
+          "url": "https://github.com/sendoeth/pf-consumer-calibrator",
+          "content_hash": "90aef84a0179c25878585922e842322ef2b9560dfefa0228a759787d8541435a"
+        },
+        {
+          "tool": "adoption_ladder",
+          "file_name": "adoption_ladder_report.json",
+          "url": "https://github.com/sendoeth/pf-consumer-adoption-ladder",
+          "content_hash": "7461472a5d93b8a91e521be019091166088a4f634fa4bfcfa0434ccfd2231122"
+        },
+        {
+          "tool": "backtest",
+          "file_name": "backtest_report.json",
+          "url": "https://github.com/sendoeth/pf-consumer-backtest",
+          "content_hash": "b95c8736919e61f5349efbea56e01cfdf6ee06d2ac5252b865bf305f8589917d"
+        },
+        {
+          "tool": "acceptance",
+          "file_name": "acceptance_report.json",
+          "url": "https://github.com/sendoeth/pf-acceptance-test",
+          "content_hash": "952b0e21f606d2542f8e5566d83b02c2e73ef960724c77fd1e148305e6c7514f"
+        }
+      ],
+      "tool_verdicts": {
+        "health": {
+          "verdict": "Grade B",
+          "grade": "B",
+          "score": 0.722312,
+          "detail": "Grade B, score 0.722312"
+        },
+        "drift": {
+          "verdict": "LOW (IMPROVING)",
+          "grade": "A",
+          "score": 0.9,
+          "detail": "Severity LOW, status IMPROVING, accuracy 0.548829 (delta +0.090001)"
+        },
+        "calibration": {
+          "verdict": "UNDIFFERENTIATED",
+          "grade": "A",
+          "score": 0.91844,
+          "detail": "Label UNDIFFERENTIATED, ECE 0.008156, Brier 0.24898"
+        },
+        "adoption_ladder": {
+          "verdict": "Stage TRUST",
+          "grade": "A",
+          "score": 1.0,
+          "detail": "5/5 stages, current=TRUST, checks=37/37"
+        },
+        "backtest": {
+          "verdict": "ADOPT",
+          "grade": "D",
+          "score": 0.560389,
+          "detail": "Decision ADOPT, best strategy high_confidence (0.560389 accuracy)"
+        },
+        "acceptance": {
+          "verdict": "READY",
+          "grade": "A",
+          "score": 0.855003,
+          "detail": "READY, 5/7 checks, composite 0.855003"
+        }
+      },
+      "adoption_metrics": {
+        "tools_reporting": 6,
+        "tools_passing": 5,
+        "signals_evaluated": 8676,
+        "coverage_pct": 100.0,
+        "days_monitored": 1
+      },
+      "deltas": {
+        "health_score_delta": null,
+        "drift_severity_delta": null,
+        "calibration_ece_delta": null,
+        "ladder_completion_delta": null,
+        "backtest_accuracy_delta": null,
+        "acceptance_score_delta": null,
+        "composite_score_delta": null
+      },
+      "rolling_averages": {
+        "window_size": 7,
+        "health_score_avg": 0.722312,
+        "calibration_ece_avg": 0.91844,
+        "backtest_accuracy_avg": 0.560389,
+        "acceptance_score_avg": 0.855003,
+        "composite_score_avg": 0.791422,
+        "tools_passing_avg": null
+      },
+      "cusum": {
+        "metric": "composite_score",
+        "target": 0.7,
+        "allowance": 0.05,
+        "cusum_pos": 0.041422,
+        "cusum_neg": 0.0,
+        "threshold": 0.3,
+        "alarm": false,
+        "alarm_direction": null
+      },
+      "ema_forecast": {
+        "alpha": 0.3,
+        "health_score_ema": 0.722312,
+        "calibration_ece_ema": 0.91844,
+        "backtest_accuracy_ema": 0.560389,
+        "acceptance_score_ema": 0.855003,
+        "composite_score_ema": 0.791422,
+        "trend_direction": "STABLE",
+        "forecast_next": 0.791422
+      },
+      "composite": {
+        "score": 0.791422,
+        "grade": "B",
+        "status": "HEALTHY",
+        "weights": {
+          "health": 0.25,
+          "drift": 0.1,
+          "calibration": 0.15,
+          "adoption_ladder": 0.1,
+          "backtest": 0.2,
+          "acceptance": 0.2
+        }
+      },
+      "entry_hash": "41ffc259df485d2a3cc963556ac6e4dfb2608713940f8ace0738a79462c5df3a"
+    },
+    {
+      "entry_id": "CME-8328E17A7A9F",
+      "run_timestamp": "2026-04-27T11:10:16Z",
+      "entry_index": 1,
+      "source_artifacts": [
+        {
+          "tool": "health",
+          "file_name": "health_report.json",
+          "url": "https://github.com/sendoeth/pf-health-monitor",
+          "content_hash": "7b2c0702f5f50dcf4abec29991a9e66d4c72381cdedaad4244e20c315e0e503a"
+        },
+        {
+          "tool": "drift",
+          "file_name": "drift_report.json",
+          "url": "https://github.com/sendoeth/pf-consumer-drift-monitor",
+          "content_hash": "8f75c07a52ed685b0b75f84344d45865620ed6c4d6e0932d20c2ba3c327dd625"
+        },
+        {
+          "tool": "calibration",
+          "file_name": "calibration_report.json",
+          "url": "https://github.com/sendoeth/pf-consumer-calibrator",
+          "content_hash": "90aef84a0179c25878585922e842322ef2b9560dfefa0228a759787d8541435a"
+        },
+        {
+          "tool": "adoption_ladder",
+          "file_name": "adoption_ladder_report.json",
+          "url": "https://github.com/sendoeth/pf-consumer-adoption-ladder",
+          "content_hash": "7461472a5d93b8a91e521be019091166088a4f634fa4bfcfa0434ccfd2231122"
+        },
+        {
+          "tool": "backtest",
+          "file_name": "backtest_report.json",
+          "url": "https://github.com/sendoeth/pf-consumer-backtest",
+          "content_hash": "b95c8736919e61f5349efbea56e01cfdf6ee06d2ac5252b865bf305f8589917d"
+        },
+        {
+          "tool": "acceptance",
+          "file_name": "acceptance_report.json",
+          "url": "https://github.com/sendoeth/pf-acceptance-test",
+          "content_hash": "952b0e21f606d2542f8e5566d83b02c2e73ef960724c77fd1e148305e6c7514f"
+        }
+      ],
+      "tool_verdicts": {
+        "health": {
+          "verdict": "Grade C",
+          "grade": "C",
+          "score": 0.734592,
+          "detail": "Grade C, score 0.734592"
+        },
+        "drift": {
+          "verdict": "LOW (IMPROVING)",
+          "grade": "A",
+          "score": 0.9,
+          "detail": "Severity LOW, status IMPROVING, accuracy 0.548829 (delta +0.090001)"
+        },
+        "calibration": {
+          "verdict": "UNDIFFERENTIATED",
+          "grade": "A",
+          "score": 0.91844,
+          "detail": "Label UNDIFFERENTIATED, ECE 0.008156, Brier 0.24898"
+        },
+        "adoption_ladder": {
+          "verdict": "Stage TRUST",
+          "grade": "A",
+          "score": 1.0,
+          "detail": "5/5 stages, current=TRUST, checks=37/37"
+        },
+        "backtest": {
+          "verdict": "ADOPT",
+          "grade": "D",
+          "score": 0.560389,
+          "detail": "Decision ADOPT, best strategy high_confidence (0.560389 accuracy)"
+        },
+        "acceptance": {
+          "verdict": "READY",
+          "grade": "A",
+          "score": 0.855003,
+          "detail": "READY, 5/7 checks, composite 0.855003"
+        }
+      },
+      "adoption_metrics": {
+        "tools_reporting": 6,
+        "tools_passing": 5,
+        "signals_evaluated": 8676,
+        "coverage_pct": 100.0,
+        "days_monitored": 2
+      },
+      "deltas": {
+        "health_score_delta": 0.01228,
+        "drift_severity_delta": 0.0,
+        "calibration_ece_delta": 0.0,
+        "ladder_completion_delta": 0.0,
+        "backtest_accuracy_delta": 0.0,
+        "acceptance_score_delta": 0.0,
+        "composite_score_delta": 0.00307
+      },
+      "rolling_averages": {
+        "window_size": 7,
+        "health_score_avg": 0.728452,
+        "calibration_ece_avg": 0.91844,
+        "backtest_accuracy_avg": 0.560389,
+        "acceptance_score_avg": 0.855003,
+        "composite_score_avg": 0.792957,
+        "tools_passing_avg": 5.0
+      },
+      "cusum": {
+        "metric": "composite_score",
+        "target": 0.7,
+        "allowance": 0.05,
+        "cusum_pos": 0.085914,
+        "cusum_neg": 0.0,
+        "threshold": 0.3,
+        "alarm": false,
+        "alarm_direction": null
+      },
+      "ema_forecast": {
+        "alpha": 0.3,
+        "health_score_ema": 0.725996,
+        "calibration_ece_ema": 0.91844,
+        "backtest_accuracy_ema": 0.560389,
+        "acceptance_score_ema": 0.855003,
+        "composite_score_ema": 0.792343,
+        "trend_direction": "STABLE",
+        "forecast_next": 0.792343
+      },
+      "composite": {
+        "score": 0.794492,
+        "grade": "B",
+        "status": "HEALTHY",
+        "weights": {
+          "health": 0.25,
+          "drift": 0.1,
+          "calibration": 0.15,
+          "adoption_ladder": 0.1,
+          "backtest": 0.2,
+          "acceptance": 0.2
+        }
+      },
+      "entry_hash": "3e4eb3a7ce3b7e958af91fbbfc02c8c473ad98551dec4e26261ca8d043f0cc02"
+    },
+    {
+      "entry_id": "CME-2DDC700430E4",
+      "run_timestamp": "2026-04-27T11:10:17Z",
+      "entry_index": 2,
+      "source_artifacts": [
+        {
+          "tool": "health",
+          "file_name": "health_report.json",
+          "url": "https://github.com/sendoeth/pf-health-monitor",
+          "content_hash": "e4dd89848a92cbc0add173741eb60ec4b06723a47168ce9b9fd1337bac52d124"
+        },
+        {
+          "tool": "drift",
+          "file_name": "drift_report.json",
+          "url": "https://github.com/sendoeth/pf-consumer-drift-monitor",
+          "content_hash": "8f75c07a52ed685b0b75f84344d45865620ed6c4d6e0932d20c2ba3c327dd625"
+        },
+        {
+          "tool": "calibration",
+          "file_name": "calibration_report.json",
+          "url": "https://github.com/sendoeth/pf-consumer-calibrator",
+          "content_hash": "90aef84a0179c25878585922e842322ef2b9560dfefa0228a759787d8541435a"
+        },
+        {
+          "tool": "adoption_ladder",
+          "file_name": "adoption_ladder_report.json",
+          "url": "https://github.com/sendoeth/pf-consumer-adoption-ladder",
+          "content_hash": "7461472a5d93b8a91e521be019091166088a4f634fa4bfcfa0434ccfd2231122"
+        },
+        {
+          "tool": "backtest",
+          "file_name": "backtest_report.json",
+          "url": "https://github.com/sendoeth/pf-consumer-backtest",
+          "content_hash": "b95c8736919e61f5349efbea56e01cfdf6ee06d2ac5252b865bf305f8589917d"
+        },
+        {
+          "tool": "acceptance",
+          "file_name": "acceptance_report.json",
+          "url": "https://github.com/sendoeth/pf-acceptance-test",
+          "content_hash": "952b0e21f606d2542f8e5566d83b02c2e73ef960724c77fd1e148305e6c7514f"
+        }
+      ],
+      "tool_verdicts": {
+        "health": {
+          "verdict": "Grade B",
+          "grade": "B",
+          "score": 0.722312,
+          "detail": "Grade B, score 0.722312"
+        },
+        "drift": {
+          "verdict": "LOW (IMPROVING)",
+          "grade": "A",
+          "score": 0.9,
+          "detail": "Severity LOW, status IMPROVING, accuracy 0.548829 (delta +0.090001)"
+        },
+        "calibration": {
+          "verdict": "UNDIFFERENTIATED",
+          "grade": "A",
+          "score": 0.91844,
+          "detail": "Label UNDIFFERENTIATED, ECE 0.008156, Brier 0.24898"
+        },
+        "adoption_ladder": {
+          "verdict": "Stage TRUST",
+          "grade": "A",
+          "score": 1.0,
+          "detail": "5/5 stages, current=TRUST, checks=37/37"
+        },
+        "backtest": {
+          "verdict": "ADOPT",
+          "grade": "D",
+          "score": 0.560389,
+          "detail": "Decision ADOPT, best strategy high_confidence (0.560389 accuracy)"
+        },
+        "acceptance": {
+          "verdict": "READY",
+          "grade": "A",
+          "score": 0.855003,
+          "detail": "READY, 5/7 checks, composite 0.855003"
+        }
+      },
+      "adoption_metrics": {
+        "tools_reporting": 6,
+        "tools_passing": 5,
+        "signals_evaluated": 8676,
+        "coverage_pct": 100.0,
+        "days_monitored": 3
+      },
+      "deltas": {
+        "health_score_delta": -0.01228,
+        "drift_severity_delta": 0.0,
+        "calibration_ece_delta": 0.0,
+        "ladder_completion_delta": 0.0,
+        "backtest_accuracy_delta": 0.0,
+        "acceptance_score_delta": 0.0,
+        "composite_score_delta": -0.00307
+      },
+      "rolling_averages": {
+        "window_size": 7,
+        "health_score_avg": 0.726405,
+        "calibration_ece_avg": 0.91844,
+        "backtest_accuracy_avg": 0.560389,
+        "acceptance_score_avg": 0.855003,
+        "composite_score_avg": 0.792445,
+        "tools_passing_avg": 5.0
+      },
+      "cusum": {
+        "metric": "composite_score",
+        "target": 0.7,
+        "allowance": 0.05,
+        "cusum_pos": 0.127336,
+        "cusum_neg": 0.0,
+        "threshold": 0.3,
+        "alarm": false,
+        "alarm_direction": null
+      },
+      "ema_forecast": {
+        "alpha": 0.3,
+        "health_score_ema": 0.724891,
+        "calibration_ece_ema": 0.91844,
+        "backtest_accuracy_ema": 0.560389,
+        "acceptance_score_ema": 0.855003,
+        "composite_score_ema": 0.792067,
+        "trend_direction": "STABLE",
+        "forecast_next": 0.792067
+      },
+      "composite": {
+        "score": 0.791422,
+        "grade": "B",
+        "status": "HEALTHY",
+        "weights": {
+          "health": 0.25,
+          "drift": 0.1,
+          "calibration": 0.15,
+          "adoption_ladder": 0.1,
+          "backtest": 0.2,
+          "acceptance": 0.2
+        }
+      },
+      "entry_hash": "b516985bbe6f9e991fa6b73feac3dd5c30213ba0b7fb037cdf285e31c26b0ea4"
+    }
+  ],
+  "summary": {
+    "total_runs": 3,
+    "first_run": "2026-04-27T11:10:14Z",
+    "last_run": "2026-04-27T11:10:17Z",
+    "current_grade": "B",
+    "current_status": "HEALTHY",
+    "trend_direction": "STABLE",
+    "alerts_active": 0,
+    "tools_ever_passed": [
+      "acceptance",
+      "adoption_ladder",
+      "calibration",
+      "drift",
+      "health"
+    ],
+    "tools_ever_failed": [
+      "backtest"
+    ],
+    "longest_healthy_streak": 3,
+    "current_streak": 3
+  },
+  "hash_chain": {
+    "algorithm": "SHA-256",
+    "log_hash": "73ecb6a4586f703937305887d2b86875b23f29f4932182753782db265a5975ba",
+    "previous_log_hash": "859f6a0f4544a229422d3c3bdfae3da4f0249694656e6d29e8c2fb66451cc326",
+    "chain_length": 3,
+    "entry_hashes": [
+      "41ffc259df485d2a3cc963556ac6e4dfb2608713940f8ace0738a79462c5df3a",
+      "3e4eb3a7ce3b7e958af91fbbfc02c8c473ad98551dec4e26261ca8d043f0cc02",
+      "b516985bbe6f9e991fa6b73feac3dd5c30213ba0b7fb037cdf285e31c26b0ea4"
+    ]
+  },
+  "limitations": [
+    {
+      "id": "L01",
+      "description": "Point-in-time artifact ingestion \u2014 monitoring detects change between runs but cannot detect intra-run degradation. If cron interval exceeds 24h, transient failures are invisible.",
+      "bias_direction": "OVERSTATED_HEALTH",
+      "bias_magnitude": "MODERATE"
+    },
+    {
+      "id": "L02",
+      "description": "Single-producer scope \u2014 all 6 tools evaluate the same producer. Cross-producer comparison or multi-producer arbitration is out of scope.",
+      "bias_direction": "INDETERMINATE",
+      "bias_magnitude": "LOW"
+    },
+    {
+      "id": "L03",
+      "description": "Composite weights are fixed at build time, not data-driven. A producer excelling on health but failing on calibration may receive an inflated composite if weight distribution does not match consumer priorities.",
+      "bias_direction": "OVERSTATED_HEALTH",
+      "bias_magnitude": "MODERATE"
+    },
+    {
+      "id": "L04",
+      "description": "CUSUM and EMA parameters (target, allowance, threshold, alpha) are tuned to this producer's historical range. Applying to a different producer without recalibration may cause false alarms or missed alarms.",
+      "bias_direction": "INDETERMINATE",
+      "bias_magnitude": "HIGH"
+    },
+    {
+      "id": "L05",
+      "description": "Rolling averages require >= 7 entries for full window. With fewer entries, the average is computed over available data, which has higher variance.",
+      "bias_direction": "UNDERSTATED_HEALTH",
+      "bias_magnitude": "LOW"
+    },
+    {
+      "id": "L06",
+      "description": "EMA trend forecast extrapolates one step ahead assuming current momentum persists. It cannot predict regime transitions or sudden producer failures.",
+      "bias_direction": "OVERSTATED_HEALTH",
+      "bias_magnitude": "MODERATE"
+    },
+    {
+      "id": "L07",
+      "description": "Artifact timestamps may not align precisely \u2014 health report from one date and backtest from another creates temporal mismatch in the same monitoring entry.",
+      "bias_direction": "INDETERMINATE",
+      "bias_magnitude": "LOW"
+    }
+  ]
+}

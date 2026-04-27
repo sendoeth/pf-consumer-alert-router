@@ -1,0 +1,434 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sendoeth/pf-consumer-alert-router/alert_schema.json",
+  "title": "Consumer Alert Router Report + History",
+  "description": "Schema for alert_report.json and alert_history.json produced by route_alerts.py",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "meta",
+    "active_alerts",
+    "suppressed_alerts",
+    "resolved_alerts",
+    "routing_summary",
+    "top_three_actions",
+    "escalation_state",
+    "alert_history",
+    "hash_chain",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "meta": { "$ref": "#/$defs/report_meta" },
+    "active_alerts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/alert_entry" }
+    },
+    "suppressed_alerts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/suppression_record" }
+    },
+    "resolved_alerts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/resolved_record" }
+    },
+    "routing_summary": { "$ref": "#/$defs/routing_summary" },
+    "top_three_actions": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/prioritized_action" }
+    },
+    "escalation_state": { "$ref": "#/$defs/escalation_state" },
+    "alert_history": { "$ref": "#/$defs/alert_history" },
+    "hash_chain": { "$ref": "#/$defs/hash_chain" },
+    "limitations": {
+      "type": "array",
+      "minItems": 4,
+      "items": { "$ref": "#/$defs/limitation" }
+    }
+  },
+  "$defs": {
+    "report_meta": {
+      "type": "object",
+      "required": [
+        "report_id",
+        "generated_at",
+        "generator_version",
+        "content_hash",
+        "pipeline_report_id",
+        "monitoring_log_id",
+        "pipeline_verdict",
+        "monitoring_status",
+        "total_alerts_evaluated",
+        "total_alerts_active",
+        "total_alerts_suppressed",
+        "total_alerts_resolved"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "report_id": {
+          "type": "string",
+          "pattern": "^CAR-[A-Fa-f0-9]{12}$"
+        },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "generator_version": { "type": "string" },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "pipeline_report_id": { "type": "string" },
+        "monitoring_log_id": { "type": "string" },
+        "pipeline_verdict": {
+          "type": "string",
+          "enum": ["READY_TO_CONSUME", "NEEDS_WORK", "BLOCKED"]
+        },
+        "monitoring_status": { "type": "string" },
+        "total_alerts_evaluated": {
+          "type": "integer", "minimum": 0
+        },
+        "total_alerts_active": {
+          "type": "integer", "minimum": 0
+        },
+        "total_alerts_suppressed": {
+          "type": "integer", "minimum": 0
+        },
+        "total_alerts_resolved": {
+          "type": "integer", "minimum": 0
+        }
+      }
+    },
+    "alert_entry": {
+      "type": "object",
+      "required": [
+        "alert_id",
+        "stage_id",
+        "stage_name",
+        "severity",
+        "trigger_condition",
+        "cited_sources",
+        "current_value",
+        "threshold",
+        "remediation",
+        "routing",
+        "suppression_key",
+        "first_seen",
+        "last_seen",
+        "occurrence_count",
+        "escalation_eligible"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "alert_id": {
+          "type": "string",
+          "pattern": "^ALT-[A-Fa-f0-9]{8}$"
+        },
+        "stage_id": {
+          "type": "string",
+          "pattern": "^S\\d{2}-[A-Z_]+$"
+        },
+        "stage_name": { "type": "string", "minLength": 1 },
+        "severity": {
+          "type": "string",
+          "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW"]
+        },
+        "trigger_condition": { "type": "string", "minLength": 1 },
+        "cited_sources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/cited_source" },
+          "minItems": 1
+        },
+        "current_value": {},
+        "threshold": {},
+        "remediation": { "$ref": "#/$defs/remediation_action" },
+        "routing": { "$ref": "#/$defs/routing_metadata" },
+        "suppression_key": { "type": "string", "minLength": 1 },
+        "first_seen": { "type": "string", "format": "date-time" },
+        "last_seen": { "type": "string", "format": "date-time" },
+        "occurrence_count": {
+          "type": "integer", "minimum": 1
+        },
+        "escalation_eligible": { "type": "boolean" }
+      }
+    },
+    "cited_source": {
+      "type": "object",
+      "required": ["artifact", "field_path", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "artifact": { "type": "string" },
+        "field_path": { "type": "string" },
+        "value": {}
+      }
+    },
+    "remediation_action": {
+      "type": "object",
+      "required": ["action", "command", "rationale", "urgency"],
+      "additionalProperties": false,
+      "properties": {
+        "action": { "type": "string", "minLength": 1 },
+        "command": { "type": "string" },
+        "rationale": { "type": "string", "minLength": 1 },
+        "urgency": {
+          "type": "string",
+          "enum": ["IMMEDIATE", "NEXT_CYCLE", "SCHEDULED", "INFORMATIONAL"]
+        }
+      }
+    },
+    "routing_metadata": {
+      "type": "object",
+      "required": ["target", "channel", "dedup_window_hours", "auto_resolve"],
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "type": "string",
+          "enum": ["PRODUCER", "CONSUMER", "BOTH", "OPERATOR"]
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["PIPELINE", "MONITORING", "TRUST", "ACCEPTANCE", "SIGNAL_QUALITY"]
+        },
+        "dedup_window_hours": {
+          "type": "number", "minimum": 0
+        },
+        "auto_resolve": { "type": "boolean" }
+      }
+    },
+    "suppression_record": {
+      "type": "object",
+      "required": [
+        "alert_id",
+        "stage_id",
+        "severity",
+        "suppression_key",
+        "reason",
+        "suppressed_at",
+        "cooldown_expires_at",
+        "original_occurrence_count"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "alert_id": { "type": "string" },
+        "stage_id": { "type": "string" },
+        "severity": { "type": "string" },
+        "suppression_key": { "type": "string" },
+        "reason": { "type": "string" },
+        "suppressed_at": { "type": "string", "format": "date-time" },
+        "cooldown_expires_at": { "type": "string", "format": "date-time" },
+        "original_occurrence_count": {
+          "type": "integer", "minimum": 1
+        }
+      }
+    },
+    "resolved_record": {
+      "type": "object",
+      "required": [
+        "alert_id",
+        "stage_id",
+        "severity",
+        "resolution_reason",
+        "resolved_at",
+        "was_escalated"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "alert_id": { "type": "string" },
+        "stage_id": { "type": "string" },
+        "severity": { "type": "string" },
+        "resolution_reason": { "type": "string" },
+        "resolved_at": { "type": "string", "format": "date-time" },
+        "was_escalated": { "type": "boolean" }
+      }
+    },
+    "routing_summary": {
+      "type": "object",
+      "required": [
+        "by_severity",
+        "by_target",
+        "by_channel",
+        "total_active",
+        "highest_severity"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "by_severity": {
+          "type": "object",
+          "properties": {
+            "CRITICAL": { "type": "integer", "minimum": 0 },
+            "HIGH": { "type": "integer", "minimum": 0 },
+            "MEDIUM": { "type": "integer", "minimum": 0 },
+            "LOW": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "by_target": { "type": "object" },
+        "by_channel": { "type": "object" },
+        "total_active": { "type": "integer", "minimum": 0 },
+        "highest_severity": {
+          "type": ["string", "null"],
+          "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", null]
+        }
+      }
+    },
+    "prioritized_action": {
+      "type": "object",
+      "required": [
+        "rank",
+        "alert_id",
+        "stage_id",
+        "severity",
+        "action_summary",
+        "command",
+        "expected_impact"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rank": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "alert_id": { "type": "string" },
+        "stage_id": { "type": "string" },
+        "severity": { "type": "string" },
+        "action_summary": { "type": "string", "minLength": 1 },
+        "command": { "type": "string" },
+        "expected_impact": { "type": "string", "minLength": 1 }
+      }
+    },
+    "escalation_state": {
+      "type": "object",
+      "required": [
+        "escalation_policy",
+        "escalated_alerts",
+        "total_escalated",
+        "persistence_threshold_runs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "escalation_policy": { "type": "string" },
+        "escalated_alerts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/escalated_alert" }
+        },
+        "total_escalated": { "type": "integer", "minimum": 0 },
+        "persistence_threshold_runs": {
+          "type": "integer", "minimum": 1
+        }
+      }
+    },
+    "escalated_alert": {
+      "type": "object",
+      "required": [
+        "alert_id",
+        "stage_id",
+        "original_severity",
+        "escalated_severity",
+        "consecutive_runs",
+        "escalated_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "alert_id": { "type": "string" },
+        "stage_id": { "type": "string" },
+        "original_severity": { "type": "string" },
+        "escalated_severity": { "type": "string" },
+        "consecutive_runs": { "type": "integer", "minimum": 1 },
+        "escalated_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "alert_history": {
+      "type": "object",
+      "required": [
+        "total_entries",
+        "entries",
+        "first_run",
+        "last_run"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "total_entries": { "type": "integer", "minimum": 1 },
+        "entries": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/history_entry" },
+          "minItems": 1
+        },
+        "first_run": { "type": "string", "format": "date-time" },
+        "last_run": { "type": "string", "format": "date-time" }
+      }
+    },
+    "history_entry": {
+      "type": "object",
+      "required": [
+        "run_index",
+        "run_timestamp",
+        "report_id",
+        "total_active",
+        "highest_severity",
+        "active_stage_ids",
+        "entry_hash"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "run_index": { "type": "integer", "minimum": 0 },
+        "run_timestamp": { "type": "string", "format": "date-time" },
+        "report_id": { "type": "string" },
+        "total_active": { "type": "integer", "minimum": 0 },
+        "highest_severity": { "type": ["string", "null"] },
+        "active_stage_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "entry_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "hash_chain": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "report_hash",
+        "previous_report_hash",
+        "chain_length",
+        "alert_hashes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": { "type": "string", "const": "SHA-256" },
+        "report_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "previous_report_hash": {
+          "type": ["string", "null"]
+        },
+        "chain_length": { "type": "integer", "minimum": 1 },
+        "alert_hashes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "limitation": {
+      "type": "object",
+      "required": ["id", "description", "bias_direction", "bias_magnitude"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^L\\d+$"
+        },
+        "description": { "type": "string", "minLength": 10 },
+        "bias_direction": {
+          "type": "string",
+          "enum": ["OVER_ALERTING", "UNDER_ALERTING", "INDETERMINATE"]
+        },
+        "bias_magnitude": {
+          "type": "string",
+          "enum": ["LOW", "MODERATE", "HIGH"]
+        }
+      }
+    }
+  }
+}
